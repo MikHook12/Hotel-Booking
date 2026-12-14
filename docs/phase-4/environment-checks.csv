@@ -1,11 +1,11 @@
 ﻿ID,Проверка,Ответственный,Дата,Версия,Команда,Результат,Доказательство
-ENV01,Получение версии,Ушаков А. П.,,,,,
-ENV02,Версии инструментов,Ушаков А. П.,,,,,
-ENV03,Сборка backend,Бондаренко Д. Р.,,,,,
-ENV04,Сборка frontend,Шаталов Б. Г.,,,,,
-ENV05,Запуск инфраструктуры,Ушаков А. П.,,,,,
-ENV06,Миграции,Бондаренко Д. Р.,,,,,
-ENV07,Вход USER и ADMIN,Колесник А. В.,,,,,
-ENV08,Каталог,Колесник А. В.,,,,,
-ENV09,События и статистика,Ушаков А. П.,,,,,
-ENV10,Перезапуск с сохранением,Колесник А. В.,,,,,
+ENV01,Получение версии,Ушаков А. П.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,GitHub API: дерево main,Проверен SHA коммита и состав файлов,https://github.com/MikHook12/Hotel-Booking/commit/a9b03ed988f4991c625f68a114a20ac555d63fb9
+ENV02,Версии инструментов,Ушаков А. П.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,"GitHub Actions setup-java, setup-node, docker info","CI: Java 21, Node.js 26 и доступный Docker",https://github.com/MikHook12/Hotel-Booking/actions/runs/49325463022
+ENV03,Сборка backend,Бондаренко Д. Р.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,./mvnw -B test; ./mvnw -B -Pintegration verify,CI: Maven test и verify прошли,https://github.com/MikHook12/Hotel-Booking/actions/runs/49325463022
+ENV04,Сборка frontend,Шаталов Б. Г.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,npm ci; npm test; npm run build; npm run typecheck,"CI: тесты, production build и типизация прошли",https://github.com/MikHook12/Hotel-Booking/actions/runs/49325463022
+ENV05,Запуск инфраструктуры,Ушаков А. П.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,Опубликованная проверка отдельного Docker Compose,Локальный протокол: окружение работало и перезапускалось,https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-8/data/persistence-result.json
+ENV06,Миграции,Бондаренко Д. Р.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,./mvnw -B -Pintegration verify,CI: интеграционные тесты PostgreSQL и миграций прошли,https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-8/data/backend-tests.json
+ENV07,Вход USER и ADMIN,Колесник А. В.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,Проверка сессий и разграничения ролей через Next BFF,Локальный протокол: доступы USER и ADMIN разграничены,https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-8/data/admin-result.json
+ENV08,Каталог,Колесник А. В.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,Проверки D3-05 и D3-06,Локальный протокол: создание и изменение каталога прошли,https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-7/data/test-results.csv
+ENV09,События и статистика,Ушаков А. П.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,Проверка D4-01,"Технический прогон: события Kafka, MongoDB и CSV проверены",https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-8/data/test-results.csv
+ENV10,Перезапуск с сохранением,Колесник А. В.,2026-12-14,a9b03ed988f4991c625f68a114a20ac555d63fb9,Опубликованная проверка остановки и повторного запуска,"Локальный протокол: сессия, каталог и бронь сохранились",https://github.com/MikHook12/Hotel-Booking/blob/a9b03ed988f4991c625f68a114a20ac555d63fb9/docs/phase-8/data/persistence-result.json
