@@ -1,0 +1,672 @@
+{
+  "checkedOn": "2026-12-14",
+  "command": "JAVA_HOME=<JDK21> ./mvnw -B -Pintegration verify",
+  "totals": {
+    "tests": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unitHttpOnly": 159,
+  "suites": [
+    {
+      "suite": "com.kryukow.hotelbooking.HotelBookingApplicationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "contextLoads"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.config.AdminBootstrapTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "neverPromotesExistingOrdinaryUser",
+        "refusesEmailAlreadyUsedByAnotherAccount",
+        "rejectsPasswordExceedingBcryptByteLimit",
+        "createsAdminWithEncodedPassword",
+        "neverResetsExistingAdministratorPassword"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.config.ConfigurationBindingTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "kafkaJsonSettingsBindToBootAndSwaggerIsAtRoot"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.dto.event.BookingCancelledEventTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "rejectsUnsupportedSchemaVersionOrCreationDiscriminatorDuringDeserialization"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.BookingConcurrencyIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "halfOpenIntervalsPermitCheckoutAndCheckinOnSameDay",
+        "competingTransactionsCannotDoubleBookInitiallyEmptyRoom",
+        "roomDeletionWaitsForBookingCommitThenPreservesHistory",
+        "hotelDeletionWaitsForBookingCommitThenPreservesHistory",
+        "callerTransactionRollbackDoesNotLeaveBooking"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.HotelRatingMigrationIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "v2BackfillsLegacyAverageTimesCountAndInitializesVersion"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.HotelRoomRegressionIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "deletingBookedHotelIsRejected",
+        "deletingBookedRoomPreservesBookingHistory",
+        "hotelMappingIncludesRoomsAndAvailabilityWithBoundedQueryCount",
+        "unbookedHotelAndRoomsCanBeDeletedTogether",
+        "ratingAggregateSurvivesReloadAndRejectsStaleVersion",
+        "availabilityUsesHalfOpenBookingIntervalsAndExactPrice",
+        "deletionWithInitializedRoomsPreservesUnrelatedManagedChanges"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.HotelServiceIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "update_shouldPersistChanges",
+        "createAndGetById_shouldWork",
+        "getById_whenNotFound_shouldThrowException",
+        "delete_shouldRemoveHotel"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.OutboxIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "registrationAndOutboxRollbackTogether",
+        "bookingOutboxParticipatesInRollback",
+        "refusesPublishingOutsideCallerTransaction",
+        "unpublishedEventSurvivesFailedAckThenPublishesWithSameId",
+        "concurrentTransactionsSkipLockedOutboxRows",
+        "cancellationRequiresCallerTransactionAndRollsBackWithIt",
+        "futureEventIsSkippedUntilALaterPollFindsItDue"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.RoomServiceIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "shouldGetRoomById",
+        "shouldUpdateRoom",
+        "shouldCreateRoom",
+        "shouldThrowExceptionWhenRoomNotFound",
+        "shouldDeleteRoom",
+        "shouldThrowExceptionWhenDeletingNonExistingRoom"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.StatisticsEventIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "malformedEventGoesToDltWithOriginalKeyAfterBoundedRetries",
+        "bookingCreationAndVersionedCancellationStayDistinctThroughKafkaMongoAndLegacyCsv",
+        "committedOutboxFlowsThroughKafkaAndRedeliveryRemainsOneMongoDocument",
+        "mongoRoundTripExportsDatesAndNumericIdsAsUtf8Csv",
+        "malformedJsonBytesReachDltWithoutBase64Encoding"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.StatisticsExportIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "exportsEveryLegacyNumericStringAndObjectIdAcrossPageBoundariesWithoutRewritingIds"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.integration.UserIntegrationTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "update_ShouldUpdateUser",
+        "getById_WhenUserNotFound_ShouldThrowException",
+        "changeRole_ShouldChangeUserRole",
+        "getAll_ShouldReturnEmptyPage",
+        "getById_WhenUserExists_ShouldReturnUser",
+        "delete_WhenUserNotFound_ShouldThrowException",
+        "update_WhenEmailExistsForAnotherUser_ShouldThrowException",
+        "getAll_ShouldReturnPage",
+        "changeRole_WhenUserNotFound_ShouldThrowException",
+        "create_WhenEmailExists_ShouldThrowException",
+        "create_WhenNameExists_ShouldThrowException",
+        "update_WhenUserNotFound_ShouldThrowException",
+        "getAllByName_WhenNoMatch_ShouldReturnEmptyPage",
+        "update_WhenNameExistsForAnotherUser_ShouldThrowException",
+        "getAllByName_ShouldReturnUsersWithMatchingName",
+        "delete_WhenUserExists_ShouldDelete",
+        "create_ShouldSaveAndReturnUser"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.kafka.OutboxEventDispatcherTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "failedEventRemainsPendingAndDoesNotPreventOtherEventsFromPublishing",
+        "cancellationRetainsSchemaAndTypeThroughDispatcherAndWaitsForAck",
+        "malformedPayloadRemainsPendingWithoutPoisoningTheWholeBatch",
+        "missingAckSchedulesRetryThenReusesSameKey",
+        "marksPublishedOnlyAfterAckAndUsesOutboxUuidAsKafkaKey"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.kafka.StatisticsEventListenerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "duplicateUserDeliveriesUseSameMongoId",
+        "cancellationIsIdempotentByEventKeyAndCannotBeClassifiedAsBookingCreated",
+        "unsupportedBookingTopicPayloadIsRejectedInsteadOfCountedAsACreation",
+        "missingStableKeyFailsInsteadOfCreatingDuplicateStatistics",
+        "bookingKeepsNumericIdsAndStoresDatesInIsoFormat"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.kafka.StatisticsKafkaConfigurationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "dltSerializerPreservesMalformedBytesExactly",
+        "recovererPublishesToProvisionedDltTopicAndOriginalPartition",
+        "dltSerializerStillSerializesPoisonDtoAsJson",
+        "dedicatedDltTemplateDoesNotReplaceRegularBootTemplate"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.local.LocalDataInitializerTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "refusesAdditionalProfilesAndMissingExplicitProfileBeforeRepositoryAccess",
+        "refusesInvalidPasswordWithoutEchoingItOrAccessingRepositories(String)[1]",
+        "refusesInvalidPasswordWithoutEchoingItOrAccessingRepositories(String)[2]",
+        "refusesInvalidPasswordWithoutEchoingItOrAccessingRepositories(String)[3]",
+        "refusesInvalidPasswordWithoutEchoingItOrAccessingRepositories(String)[4]",
+        "refusesInvalidPasswordWithoutEchoingItOrAccessingRepositories(String)[5]",
+        "durableMarkerPreservesEvenDeletionOfInitialAccount",
+        "existingSeedUserPreservesPasswordAndAllCatalogueEditsIncludingDeletions",
+        "refusesExistingAdministratorAndEmailConflictsWithoutChangingAccount",
+        "createsOnlyOrdinaryUserAndPublishedFictionalCatalogueWithCorrectGeography",
+        "refusesWrongEnvironmentBeforeAnyRepositoryAccess(String, String)[1]",
+        "refusesWrongEnvironmentBeforeAnyRepositoryAccess(String, String)[2]",
+        "refusesWrongEnvironmentBeforeAnyRepositoryAccess(String, String)[3]",
+        "refusesWrongEnvironmentBeforeAnyRepositoryAccess(String, String)[4]",
+        "refusesNonemptyDatabaseWhenSeedAccountIsMissing"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.local.LocalEnvironmentConfigurationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "acceptsDedicatedLocalEnvironmentBeforeSingletonCreation",
+        "rejectsWrongDatabaseBeforeDatabaseSingletonCreationEvenWithSeedDisabled"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.local.LocalReadinessPublisherTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "refusesSymlinkedParentAndInvalidRunIdentity",
+        "publishesOnlyLaunchIdentityWithPrivatePermissionsAndNeverOverwrites",
+        "doesNothingWithoutExplicitReadinessPath"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.repository.StatisticsExportRepositoryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "firstPageIsBoundedAndSortedByRawId",
+        "mapsDisplayIdInMemoryAndPreservesRawObjectIdAsCursorWithoutRewritingDocument",
+        "continuationComparesAcrossBsonTypesWithoutConvertingCursor"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.security.ApiSecurityTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "bookingOwnerComesFromRealBasicAuthentication",
+        "restRegistrationWorksWithoutCsrfAndBrowserRegistrationRequiresToken",
+        "domainNotFoundConflictsAndValidationHaveCorrectStatus",
+        "adminCanManageUsersAndRoles",
+        "userCannotListSearchManageOthersOrPromoteSelf",
+        "userCanReadAndUpdateOwnProfile",
+        "overlappingBookingIsConflict",
+        "csrfEndpointReturnsTokenAndCookieWithoutAuthentication",
+        "unauthenticatedReadsAreUnauthorized",
+        "oversizedUtf8PasswordIsRejectedWithoutEchoingIt",
+        "simpleContentTypesAndRefererCannotUseRestExemption",
+        "bookingHistoryConflictUses409Handler",
+        "unexpectedIllegalStateRemainsServerError",
+        "browserBasicMutationRequiresCsrfButRestBasicJsonDoesNot",
+        "forgedBookingOwnerIsForbiddenBeforeDatabaseAccess",
+        "malformedJsonAndIllegalArgumentsDoNotEchoPasswords(CapturedOutput)"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.security.PasswordValidationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "enforcesBcryptByteLimitForAsciiAndMultibytePasswords"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.BookingServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "adminCanListAllAndReadAnotherUsersBooking",
+        "overlappingBookingDoesNotSaveOrPublish",
+        "createsForAuthenticatedOwnerAndLocksBeforeCheckingOverlapAndPublishing",
+        "adminCannotCreateOnBehalfOfAnotherUserEither",
+        "rejectsForgedOwnerBeforeAnyDatabaseOrEventWrite",
+        "userCannotReadAnotherUsersBooking",
+        "userCanReadOwnBookingAndMissingBookingReturnsNotFound",
+        "missingRoomIsDomainNotFound",
+        "rejectsNullPastSameAndReversedDates",
+        "userListIsFilteredInDatabase",
+        "missingAuthenticationCannotCreateBooking",
+        "paginationRejectsNegativePageAndUnboundedSize"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.DomainEventPublisherTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "storesBothDtoShapesWithStableUniqueIdsInsteadOfSendingToKafka",
+        "storesVersionedCancellationOnBookingTopicWithItsOwnEventType"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.HotelServiceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "hotelWithBookingHistoryCannotBeDeleted",
+        "getAllWithFilters_ShouldThrowException_WhenPageInvalid",
+        "getAllWithFilters_ShouldCallRepositoryWithSpecAndPageable",
+        "ratingsUseExactSumAndNewCountRatherThanRoundedAverage",
+        "unbookedHotelRemovesManagedRoomsBeforeTheirParent",
+        "getAllWithFilters_ShouldThrowException_WhenSizeInvalid",
+        "invalidRatingsNeverWrite"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.RoomAvailabilityServiceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "longHistoryIsClippedTo365DaysAndFetchedOnceForAllRooms",
+        "checkoutDayIsExcluded"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.RoomServiceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "getAllWithFilters_ShouldThrowException_WhenPageInvalid",
+        "getAllWithFilters_ShouldCallRepositoryWithSpecAndPageable",
+        "filteredResultsPopulateAvailabilityAsOtherEndpointsDo",
+        "roomWithBookingHistoryCannotBeDeleted",
+        "getAllWithFilters_ShouldThrowException_WhenSizeInvalid"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.StatisticsServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "readsNextPageByLastIdAndKeepsOnlyOnePageInMemory",
+        "exportsLegacyMongoDateAsIsoLocalDate",
+        "exportsTypedValuesUtf8AndEscapesCsv",
+        "reportsOutputFailure"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.service.UserServiceTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "update_ShouldUpdateUser",
+        "getById_WhenUserNotFound_ShouldThrowException",
+        "updateRejectsPasswordOverBcryptByteLimitBeforeCallingEncoder",
+        "getById_WhenUserExists_ShouldReturnUser",
+        "delete_WhenUserNotFound_ShouldThrowException",
+        "update_WhenEmailExistsForAnotherUser_ShouldThrowException",
+        "getAllByName_ShouldThrowException_WhenSizeInvalid",
+        "createRejectsPasswordOverBcryptByteLimitBeforeCallingEncoder",
+        "getAll_ShouldThrowException_WhenSizeInvalid",
+        "getAll_ShouldReturnPage",
+        "changeRole_WhenUserNotFound_ShouldThrowException",
+        "create_WhenEmailExists_ShouldThrowException",
+        "create_WhenNameExists_ShouldThrowException",
+        "changeRole_WhenUserExists_ShouldChangeRole",
+        "update_WhenUserNotFound_ShouldThrowException",
+        "getAllByName_ShouldReturnPage",
+        "delete_WhenUserExists_ShouldDelete",
+        "getAllByName_ShouldThrowException_WhenPageInvalid",
+        "create_ShouldSaveAndReturnUser",
+        "getAll_ShouldThrowException_WhenPageInvalid"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.specification.FilterValidationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "priceBoundsUseExactDecimalComparison",
+        "hotelBoundsRejectNegativeReversedAndNonFiniteValues",
+        "datePairIsRequiredAndCheckoutMustFollowCheckin"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.admin.AdminCatalogIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "adminEditsPreserveExistingBookingSnapshotsAndInvalidateOldQuote",
+        "publishAndArchiveControlPublicVisibilityWithoutDeleting",
+        "staleHotelAndRoomVersionsCannotOverwriteNewerEdits",
+        "validationRejectsPrecisionUnsafePathsDuplicateNumbersAndChangedSlug",
+        "adminUsesRealJdbcSessionRoleAndCsrf"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.auth.BrowserAuthHttpTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "crossedOriginAndExpiredCsrfCannotMutate",
+        "basicNeverAuthenticatesV2AndCsrfAlwaysRequired",
+        "idleAndAbsoluteExpiryAreServerControlled",
+        "traceAndRateLimitAreStableSafeAndNoStore",
+        "legacyCookieCannotLoadV2SessionAndCutoverIsExplicit",
+        "anonymousCsrfLoginRotatesSessionAndOldTokenThenLogoutRevokes",
+        "publicRegistrationIsClosedAndErrorsNeverEchoPassword",
+        "jsonRejectsUnknownDuplicateTrailingScalarCoercionAndOversizedPayload",
+        "identityVersionPasswordRoleOrUserDeletionRevokesSession"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.auth.BrowserSecurityIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "restrictedSignupPersistsUserOutboxAndDemoMarkerWithoutAuthentication",
+        "jdbcSessionSurvivesRepositoryReconstructionAndLogoutDeletesIt",
+        "durableBookingBudgetsArePerOwnerAndOperation",
+        "rateLimitsAreDurableSharedAndBoundedUnderConcurrentFailures",
+        "failedLoginHttpLimitCannotBeBypassedWithForwardedHeaders",
+        "nativeAndLegacyUpdatesRevokeEvenRoleRoundTrip"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.booking.BookingInputTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "idsCannotLoseJavascriptPrecisionOrSelectAnOwner",
+        "keyRequiresUuidVersionFour",
+        "impossibleCalendarDatesAndFractionalGuestsAreRejected",
+        "recoveryCipherAuthenticatesAndRandomizesStoredQuotes"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.booking.BrowserBookingIntegrationTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "recoveryDoesNotClaimFailureWhileWorkerHoldsOperationLock",
+        "parallelSameKeyResolvesExactlyOneReceipt",
+        "fencePermanentlyStopsDelayedRequestAndUnknownBodylessDoesNotConsumeKey",
+        "duplicateKeyDifferentPayloadIsConflict",
+        "successfulReplayWorksAfterQuoteExpiryRemovalAndCatalogHiding",
+        "ownerScopeConcealsForeignBookingsAndAdminMeStillOwn",
+        "sameQuoteKeyReplaysOriginalTokenAndRejectsDifferentStay",
+        "cancellationClosesAtSavedInstantAndRepeatCancelledStillSucceeds",
+        "priceChangeNeedsNewQuoteAndExplicitNewKey",
+        "expiryDoesNotCreateBookingAndKeyRemainsTerminal",
+        "databaseConstraintRejectsDirectOverlappingWriterButAllowsAdjacent",
+        "cancelKeepsHistoryReleasesDatesAndDoesNotRewriteReceipt",
+        "legacyUnknownFactsRemainNullAndCannotSelfCancel",
+        "parallelIndependentKeysCannotOverlap",
+        "quoteUsesDecimalCalendarNightsAndProtectedStorage",
+        "fenceReturnsExistingSuccessAndDoesNotCancel",
+        "snapshotSurvivesCatalogPriceAndNameChanges",
+        "realSessionCsrfCatalogueQuoteCreateAndCancelOverHttp"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "hiddenAndMissingRoomShareNotFoundEnvelope",
+        "incompleteDateHasStructuredSafeFieldsAndCommonErrorHeaders",
+        "duplicateUnknownAndUnsupportedDetailParametersAreRejected"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogDtoContractTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "roomSerializesOnlyPublicContractFieldsAndExplicitNullReason",
+        "demoAndFictionalLocationUseExactSchemaPropertyNames"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "eligibleMinimumCountsFreePublishedCapacityAndExactPriceTogether",
+        "hiddenLegacyStaysHiddenAndPublicJsonNeverSerializesEntitiesOrOccupancy",
+        "realZoneBoundariesReturnWarningsAndAllInvalidFailsWithoutMovingDates",
+        "inclusiveHorizonAndDstUseLocalCalendarDates",
+        "noDatesGiveIndicativePriceAndRoomCapacityIsNeverInvented",
+        "roomsIncludeOccupiedButNotSmallAndCancelledStaysNeverBlockLegacyFilters",
+        "photosAreOrderedAndPageQueryCountIsBounded"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogMigrationIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "v6PreservesLegacyRowsUnpublishedAndNeverInventsZonesLocationsOrSlugs"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogQueryTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "rejectsUnknownRepeatedEmptyAndNoncanonicalQueries",
+        "datePairsAreStrictCalendarNightsIncludingDst",
+        "monetaryInputsAreExactAndNeverRounded",
+        "largePageDoesNotOverflowOffsetAndIdsNeverLoseLongPrecision",
+        "defaultsDoNotClaimAvailability"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogServiceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "cityLimitsUseHotelZoneAndInclusive365DayHorizon",
+        "allInvalidZonesReturnDateLimitsAndNoSearchQuery",
+        "noDatesAndNoRoomsReturnEmptyWithoutAvailabilityClaim",
+        "missingCityIsValidationAndNumericHotelPathNeverFallsBackToId",
+        "partialTimezoneCoverageIsExplicitAndNeverShiftsDates",
+        "decimalPricingFitsThirtyNightMaximumWithoutFloatOrRounding",
+        "photoAllowlistRejectsTraversalRemoteUrlsAndUnreviewedMetadata"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.catalog.CatalogSnapshotIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "committedRoomAppearsOnlyOnTheNextRequestSnapshot"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.media.CatalogMediaControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "uploadReturnsCreatedAndStableRelativeUrl",
+        "missingPartAndFileUseV2ErrorEnvelope",
+        "getReturnsOnlyImageBytesAndSafeHeaders"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.media.CatalogMediaIntegrationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "realMultipartRejectsSvgAndOversizedBody",
+        "realMultipartUploadReturnsPublicSanitizedImageThroughSecurityChain",
+        "multipartRequiresAuthenticatedAdminAndHeaderCsrf"
+      ]
+    },
+    {
+      "suite": "com.kryukow.hotelbooking.web.v2.media.CatalogMediaStoreTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "rejectsDimensionAndPixelBombsBeforeDecode",
+        "rejectsSvgGifEmptyAndFalseMagicWithoutCreatingDirectory",
+        "rejectsSymbolicFileLinksWithoutReadingTarget",
+        "acceptsRealPngDespiteMisleadingNameAndMimeAndDropsTrailingPayload",
+        "rejectsOversizedReportedOrActualBytes",
+        "rejectsSymbolicDirectoryAndAncestors",
+        "rejectsTruncatedImageWithoutCreatingDirectory",
+        "rejectsTraversalQueriesExternalUrlsAndMissingReferences",
+        "acceptsJpegAndUsesFreshFileNamesForRepeatedUploads",
+        "unconfiguredStorageFailsClosedWithoutFilesystemPaths"
+      ]
+    }
+  ]
+}

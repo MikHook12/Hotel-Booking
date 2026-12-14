@@ -51,7 +51,7 @@ def calculate(config):
     if set(sums)!=set(model['tasks']):errors.append('Состав бюджетных единиц отличается от ИСР')
     if abs(sum(v[1]for v in sums.values())-float(config['BAC']))>.01:errors.append('BAC отличается от распределённого бюджета')
     task_wbs={}
-    for phase in [5,6]:
+    for phase in [5,6,7,8]:
         with (ROOT/f'docs/phase-{phase}/data/iteration-{phase-4}.csv').open(encoding='utf-8-sig',newline='') as f:
             task_wbs.update({r['ID']:r['ИСР']for r in csv.DictReader(f)})
     daily=defaultdict(float)

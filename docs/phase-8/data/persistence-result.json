@@ -1,0 +1,14 @@
+{
+  "completedAt": "2026-12-14T14:58:52.537Z",
+  "preparedAt": "2026-12-14T14:55:30.610Z",
+  "bookingId": "1",
+  "persistent": [
+    "catalogue identifiers",
+    "ordinary user credentials",
+    "JDBC browser session",
+    "booking snapshot",
+    "idempotent operation result",
+    "no duplicate booking on replay"
+  ],
+  "backend": "dedicated Compose, stopped and restarted with named volumes"
+}

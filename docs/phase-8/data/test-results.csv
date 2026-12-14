@@ -1,0 +1,9 @@
+﻿ID,Истории,Проверка,Результат,Основание,Дата
+D4-01,US15,"Kafka, MongoDB, события и CSV",Пройдено,"StatisticsEventIntegrationTest, StatisticsExportIntegrationTest",2026-12-14
+D4-02,US16,"Сессия, бронь и каталог после stop/start",Пройдено,persistence-result.json,2026-12-14
+D4-03,US16,"ADMIN, фотографии и изменения после stop/start",Пройдено,admin-result.json,2026-12-14
+D4-04,US16,"3 отеля, минимум 15 номеров и 10 броней",Пройдено,demo-data-result.json,2026-12-14
+D4-05,QA4,Итоговый Java-прогон,Пройдено,backend-tests.json,2026-12-14
+D4-06,QA4,"Веб-тесты, сборка и TypeScript",Пройдено,frontend-checks.json,2026-12-14
+D4-07,US18,Фильтр периода CSV,Открыто,В экспортном endpoint нет параметров периода,2026-12-14
+D4-08,US01,Самостоятельная регистрация в обычном режиме,Открыто,В local-профиле registration-mode=CLOSED,2026-12-14

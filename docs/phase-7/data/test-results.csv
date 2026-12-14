@@ -1,0 +1,8 @@
+﻿ID,Истории,Проверка,Результат,Основание,Дата
+D3-01,US06,Расчёт цены и создание брони,Пройдено,BrowserBookingIntegrationTest,2026-12-14
+D3-02,US06,Идемпотентность и восстановление операции,Пройдено,BrowserBookingIntegrationTest,2026-12-14
+D3-03,US07,Пересечения дат и конкурентная запись,Пройдено,BookingConcurrencyIntegrationTest,2026-12-14
+D3-04,US09,"Сессии, CSRF и права на чужие данные",Пройдено,BrowserSecurityIntegrationTest,2026-12-14
+D3-05,"US11, US12",Создание и изменение каталога,Пройдено,AdminCatalogIntegrationTest,2026-12-14
+D3-06,"US10, US11, US12",Администрирование через настоящий Next BFF,Пройдено,phase-8/data/admin-result.json,2026-12-14
+D3-07,US14,Смена роли через административный API,Частично,UserIntegrationTest; отдельного UI управления ролями нет,2026-12-14

@@ -4,7 +4,7 @@
 
 Жизненный цикл проекта
 
-HotelReservationService • Группа 11 • Версия 1.1 • 19.10.2026
+Hotel Booking • Группа 11 • Версия 1.1 • 19.10.2026
 
 Выбран гибридный жизненный цикл: согласование содержания и базового плана перед разработкой, затем четыре двухнедельные итерации с демонстрацией заказчику. Продукт — рабочий прототип сервиса бронирования отелей с веб-интерфейсами гостя и администратора на основе существующего Java-проекта.
 
@@ -71,4 +71,4 @@ HotelReservationService • Группа 11 • Версия 1.1 • 19.10.2026
 
 Источники
 
-«Задание.docx», разделы 1, 2, 3 и 5; исходный код HotelReservationService. Киневин: https://cynefin.io/wiki/Explaining_Cynefin_for_the_first_time . Модель PMI: Scott Major, Applying the Right Project Management Methodology to the Right Project, PMI Nashville, 2018, слайды 19–30; https://www.pmi.org/pmbok-guide-standards/practice-guides/agile .
+«Задание.docx», разделы 1, 2, 3 и 5; исходный код Hotel Booking. Киневин: https://cynefin.io/wiki/Explaining_Cynefin_for_the_first_time . Модель PMI: Scott Major, Applying the Right Project Management Methodology to the Right Project, PMI Nashville, 2018, слайды 19–30; https://www.pmi.org/pmbok-guide-standards/practice-guides/agile .

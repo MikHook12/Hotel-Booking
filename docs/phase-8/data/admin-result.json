@@ -1,0 +1,17 @@
+{
+  "completedAt": "2026-12-14T14:58:53.453Z",
+  "hotelId": "4",
+  "hidden": true,
+  "checks": [
+    "ADMIN/USER role enforcement",
+    "session and CSRF through Next BFF",
+    "create hotel/room",
+    "exact decimal price update",
+    "JPEG upload and anonymous media delivery",
+    "stale edit409",
+    "publish/hide",
+    "SVG rejected",
+    "credentials/catalogue/media survive full stop/start",
+    "existing USER bookings preserved"
+  ]
+}

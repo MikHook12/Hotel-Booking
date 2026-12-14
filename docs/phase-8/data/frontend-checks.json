@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-14",
+  "node": "26.9.0",
+  "next": "16.5.1",
+  "tests": 53,
+  "failed": 0,
+  "commands": [
+    "npm test",
+    "npm run build",
+    "npm run typecheck"
+  ],
+  "productionAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  }
+}

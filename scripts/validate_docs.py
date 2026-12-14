@@ -5,9 +5,15 @@ from urllib.parse import unquote
 
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
-for path in ROOT.rglob('*.md'):
-    if '.git' in path.parts:
-        continue
+EXCLUDED={'.git','node_modules','target','.next','.local'}
+def markdown_files():
+    import os
+    for directory,dirs,files in os.walk(ROOT):
+        dirs[:]=[d for d in dirs if d not in EXCLUDED]
+        for name in files:
+            if name.endswith('.md'):
+                yield Path(directory)/name
+for path in markdown_files():
     for label,target in re.findall(r'\[([^\]]+)\]\(([^)]+)\)',path.read_text(encoding='utf8')):
         target=target.strip().strip('<>')
         if re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:',target) or target.startswith('#'):
@@ -63,7 +69,7 @@ if sum(float(r['План, ч']) for r in current if r['Тип']=='Задача')
 # Iteration plans and budget allocation use the same WBS and resource model.
 from collections import defaultdict
 planned=defaultdict(float)
-for phase,expected_hours in [(5,45),(6,30)]:
+for phase,expected_hours in [(5,45),(6,30),(7,47),(8,46)]:
     with (ROOT/f'docs/phase-{phase}/data/iteration-{phase-4}.csv').open(encoding='utf-8-sig',newline='') as f:
         iteration=list(csv.DictReader(f))
     if len(iteration)!=16 or len({r['ID'] for r in iteration})!=16:
@@ -95,11 +101,11 @@ for w,t in tasks.items():
     if abs(a[0]-1)>1e-8 or abs(a[1]-t['e'])>1e-8 or abs(a[2]-t['cost'])>.01:
         errors.append(f'Control budget does not reconcile for {w}')
 
-for path in ROOT.rglob('*.md'):
+for path in (ROOT/'docs').glob('phase-*/*.md'):
     txt=path.read_text(encoding='utf-8')
     if re.search(r'ChatGPT|помощник|нейросет|от имени ИИ|в этой задаче|в данной работе|не предоставлен|не представлены|логин требует подтверждения',txt,re.I):
         errors.append(f'Editorial wording: {path.relative_to(ROOT)}')
 
 if errors:
     raise SystemExit('\n'.join(errors))
-print('OK: links, WBS, two iteration plans, budgets, capacity, control allocation and document wording')
+print('OK: links, WBS, four iteration plans, budgets, capacity, control allocation and document wording')

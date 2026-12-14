@@ -1,0 +1,13 @@
+{
+  "checkedOn": "2026-12-14",
+  "environment": "hotel-booking-local",
+  "hotels": 3,
+  "rooms": 15,
+  "confirmedDemoBookings": 10,
+  "checks": [
+    "Only initial demo hotels populated",
+    "No existing room deleted",
+    "Ten non-overlapping bookings created through real API",
+    "Stable idempotency keys reused on repeat"
+  ]
+}
